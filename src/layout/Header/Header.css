@@ -1,0 +1,106 @@
+/*
+ * Grid de tres columnas: las laterales comparten el espacio restante a partes
+ * iguales, por lo que la columna central queda centrada respecto al header
+ * con independencia del ancho del contenido lateral.
+ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  height: var(--header-height);
+  padding: 0 12px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__start {
+  justify-self: start;
+  min-width: 0;
+}
+
+.header__center {
+  justify-self: center;
+}
+
+.header__end {
+  justify-self: end;
+}
+
+.header__logo {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 10px;
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+}
+
+.header__action {
+  padding: 6px 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.header__menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.header__menu-toggle:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Icono hamburguesa: barra central + pseudo-elementos superior e inferior. */
+.header__menu-icon,
+.header__menu-icon::before,
+.header__menu-icon::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.header__menu-icon {
+  position: relative;
+}
+
+.header__menu-icon::before,
+.header__menu-icon::after {
+  position: absolute;
+  left: 0;
+  content: '';
+}
+
+.header__menu-icon::before {
+  top: -6px;
+}
+
+.header__menu-icon::after {
+  top: 6px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: 0 24px;
+  }
+}

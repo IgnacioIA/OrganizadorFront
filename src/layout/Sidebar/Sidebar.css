@@ -1,0 +1,36 @@
+/*
+ * Panel fijo bajo el header, desplazado fuera de pantalla por la derecha
+ * mientras está cerrado. Al ser position: fixed no genera scroll horizontal.
+ */
+.sidebar {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  width: min(var(--sidebar-width), 85vw);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.sidebar--open {
+  transform: translateX(0);
+  visibility: visible;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.25s ease,
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar--open {
+    transition: none;
+  }
+}
